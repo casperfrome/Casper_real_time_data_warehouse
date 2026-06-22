@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据集成 · 实时数仓</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="data-integration" data-title="数据集成" data-crumb="实时数仓">
+  <main class="content">
+    <div class="page-head page-head--row">
+      <div>
+        <h1 class="page-head__title">数据集成</h1>
+        <p class="page-head__sub">按「流转方式」接入数据：每条任务是一条 源 → Kafka → Flink 的完整链路</p>
+      </div>
+      <button class="btn btn--primary" id="btnNew">+ 新建流转</button>
+    </div>
+
+    <div id="flowList"></div>
+  </main>
+
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/flow-patterns.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/page-data-integration.js"></script>
+  <script src="../assets/js/mock-stream-dock.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flink SQL 数据开发 · 实时数仓</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/ide.css">
+</head>
+<body data-page="flink-sql" data-title="Flink SQL 数据开发" data-shell="bare" class="ide-dark">
+  <div class="ide">
+    <!-- 标题栏 -->
+    <div class="ide__titlebar">
+      <div class="ide__brand">
+        <span class="ide__logo">C</span>
+        <b>实时数仓</b><span class="sep">—</span><span>Flink SQL 数据开发</span>
+      </div>
+      <nav class="ide__menu">
+        <a href="index.html">总览</a>
+        <a href="data-integration.html">数据集成</a>
+        <a href="bi-dataset.html">数据应用</a>
+      </nav>
+    </div>
+
+    <!-- 主体：活动栏 | 侧栏 | 主区 -->
+    <div class="ide__body">
+      <div class="ide__activitybar" id="activityBar"></div>
+
+      <aside class="ide__sidebar">
+        <div class="ide__sidebar-head" id="sidebarTitle">资源管理器</div>
+        <div class="ide__sidebar-body" id="sidebarBody"></div>
+      </aside>
+
+      <div class="ide__resize ide__resize--sidebar" id="sidebarResize" role="separator" tabindex="0" aria-label="调整侧边栏宽度" aria-orientation="vertical"></div>
+
+      <div class="ide__main">
+        <div class="ide__tabsrow">
+          <div class="ide__tabs" id="tabBar"></div>
+          <div class="ide__toolbar">
+            <button class="tool-btn tool-btn--run" id="btnRun" title="运行 (Ctrl+Enter)"></button>
+            <button class="tool-btn" id="btnValidate"></button>
+            <button class="tool-btn" id="btnSave" title="保存 (Ctrl+S)"></button>
+            <button class="tool-btn" id="btnFormat"></button>
+            <button class="tool-btn" id="btnPreview" title="Markdown 预览 / 源码"></button>
+          </div>
+        </div>
+
+        <div class="ide__editorpane">
+          <div class="code-wrap">
+            <div class="code-gutter" id="gutter"></div>
+            <div class="code-area">
+              <div class="code-activeline" id="activeLine"></div>
+              <pre class="code-hl code-search" id="codeSearch" aria-hidden="true"></pre>
+              <pre class="code-hl" id="codeHl"></pre>
+              <textarea class="code-input" id="codeInput" spellcheck="false" wrap="off"></textarea>
+              <div class="md-preview" id="mdPreview" hidden></div>
+            </div>
+          </div>
+
+          <div class="ide__resize ide__resize--panel" id="panelResize" role="separator" tabindex="0" aria-label="调整控制台高度" aria-orientation="horizontal"></div>
+
+          <div class="ide__panel">
+            <div class="ide__panel-tabs" id="panelTabs">
+              <button class="panel-tab active" data-panel="result">运行结果</button>
+              <button class="panel-tab" data-panel="problems">问题</button>
+              <button class="panel-tab" data-panel="output">输出</button>
+              <button class="panel-tab" data-panel="terminal">终端</button>
+            </div>
+            <div class="ide__panel-body" id="panelBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 状态栏 -->
+    <div class="ide__statusbar" id="statusBar"></div>
+  </div>
+
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/page-flink-sql.js"></script>
+  <script src="../assets/js/mock-stream-dock.js"></script>
+</body>
+</html>

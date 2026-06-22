@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>链路总览 · 实时数仓</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="overview" data-title="链路总览" data-crumb="实时数仓">
+  <main class="content">
+    <div class="page-head">
+      <h1 class="page-head__title">链路总览</h1>
+      <p class="page-head__sub">从模拟数据流到 BI 看板的实时数仓全链路状态</p>
+    </div>
+
+    <!-- KPI -->
+    <div class="grid grid--5" id="kpiGrid" style="margin-bottom:var(--sp-5)"></div>
+
+    <!-- 链路拓扑 -->
+    <div class="card" style="margin-bottom:var(--sp-5)">
+      <div class="card__head">
+        <h3 class="card__title">实时链路</h3>
+        <span class="badge badge--green"><span class="dot"></span>运行中</span>
+        <div class="card__actions">
+          <button class="btn btn--sm" id="btnRefresh">刷新</button>
+        </div>
+      </div>
+      <div class="card__body">
+        <div class="pipeline" id="pipeline"></div>
+      </div>
+    </div>
+
+    <!-- 最近作业 + 告警 -->
+    <div class="grid grid--2">
+      <div class="card">
+        <div class="card__head"><h3 class="card__title">最近作业</h3></div>
+        <div class="table-wrap" style="border:0;border-radius:0">
+          <table class="table">
+            <thead><tr><th>作业名</th><th>层级</th><th>状态</th><th>QPS</th><th>更新</th></tr></thead>
+            <tbody id="jobsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__head"><h3 class="card__title">告警与事件</h3></div>
+        <div class="card__body" style="padding-top:var(--sp-2);padding-bottom:var(--sp-2)">
+          <div class="alert-list" id="alertList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/page-overview.js"></script>
+  <script src="../assets/js/mock-stream-dock.js"></script>
+</body>
+</html>

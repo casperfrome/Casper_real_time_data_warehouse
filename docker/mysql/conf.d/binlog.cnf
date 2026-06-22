@@ -1,0 +1,11 @@
+[mysqld]
+# Flink MySQL CDC 所需：开启 ROW 格式 binlog + GTID
+server-id                 = 1
+log_bin                   = mysql-bin
+binlog_format             = ROW
+binlog_row_image          = FULL
+gtid_mode                 = ON
+enforce_gtid_consistency  = ON
+binlog_expire_logs_seconds = 604800
+# 时区
+default-time-zone         = '+08:00'

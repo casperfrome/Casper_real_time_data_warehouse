@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BI 数据集 · 实时数仓</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="bi-dataset" data-title="BI 数据集" data-crumb="数据应用">
+  <main class="content">
+    <div class="page-head">
+      <h1 class="page-head__title">BI 数据集</h1>
+      <p class="page-head__sub">来自 StarRocks 的数据集，作为 Superset 看板的数据来源</p>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="row row--between" style="margin-bottom:var(--sp-3)">
+          <span class="muted" style="font-weight:600">数据集</span>
+          <button class="btn btn--sm" id="btnNewDs">+ 新建</button>
+        </div>
+        <div class="ds-list" id="dsList"></div>
+      </div>
+
+      <div class="card" id="dsDetail"></div>
+    </div>
+  </main>
+
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/page-bi-dataset.js"></script>
+  <script src="../assets/js/mock-stream-dock.js"></script>
+</body>
+</html>

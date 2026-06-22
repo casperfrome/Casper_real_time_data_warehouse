@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MySQL 配置 · 实时数仓</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="mysql-config" data-title="MySQL 配置" data-crumb="基础配置">
+  <main class="content content--narrow">
+    <div class="page-head">
+      <h1 class="page-head__title">MySQL 配置</h1>
+      <p class="page-head__sub">配置业务库连接与 Binlog / CDC，作为 Flink CDC 的数据源</p>
+    </div>
+
+    <div class="card" style="margin-bottom:var(--sp-5)">
+      <div class="card__head">
+        <h3 class="card__title" id="formTitle">新建连接</h3>
+        <div class="card__actions"><button class="btn btn--sm btn--ghost" id="btnReset" hidden>取消编辑</button></div>
+      </div>
+      <div class="card__body">
+        <input type="hidden" id="mId" value="">
+        <div class="grid grid--2">
+          <div class="field"><label class="field__label">连接名称</label><input class="input" id="mName" placeholder="biz_master"></div>
+          <div class="field"><label class="field__label">默认数据库</label><input class="input" id="mDb" placeholder="shop"></div>
+          <div class="field"><label class="field__label">主机</label><input class="input" id="mHost" value="127.0.0.1"></div>
+          <div class="field"><label class="field__label">端口</label><input class="input" id="mPort" type="number" value="13306"></div>
+          <div class="field"><label class="field__label">用户名</label><input class="input" id="mUser" value="root"></div>
+          <div class="field"><label class="field__label">密码</label><input class="input" id="mPass" type="password" placeholder="••••••"><span class="field__hint" id="passHint" hidden>留空表示不修改密码</span></div>
+        </div>
+        <div class="row row--between" style="margin-top:var(--sp-2)">
+          <label class="row" style="gap:var(--sp-3)">
+            <span class="switch"><input type="checkbox" id="mCdc" checked><span class="switch__track"><span class="switch__thumb"></span></span></span>
+            <span>开启 Binlog / CDC 采集</span>
+          </label>
+          <div class="row">
+            <button class="btn" id="btnTest">测试连接</button>
+            <button class="btn btn--primary" id="btnSave">保存连接</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:var(--sp-5)">
+      <div class="card__head"><h3 class="card__title">已配置连接</h3></div>
+      <div class="table-wrap" style="border:0;border-radius:0">
+        <table class="table">
+          <thead><tr><th>名称</th><th>地址</th><th>数据库</th><th>CDC</th><th>状态</th><th class="col-actions">操作</th></tr></thead>
+          <tbody id="connBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head">
+        <h3 class="card__title">数据浏览</h3>
+        <span class="page-head__sub" style="margin:0">连接业务库，浏览并增删改查表数据</span>
+      </div>
+      <div class="card__body">
+        <div class="grid grid--3">
+          <div class="field">
+            <label class="field__label">连接</label>
+            <select class="select" id="bConn"></select>
+          </div>
+          <div class="field">
+            <label class="field__label">数据库</label>
+            <select class="select" id="bDb"><option value="">—</option></select>
+          </div>
+          <div class="field">
+            <label class="field__label">表</label>
+            <select class="select" id="bTable"><option value="">—</option></select>
+          </div>
+        </div>
+        <div class="row row--between" style="margin-top:var(--sp-2)">
+          <span class="muted" id="rowsInfo">选择连接、库、表后浏览数据</span>
+          <div class="row">
+            <button class="btn btn--sm btn--ghost" id="btnRefresh" title="刷新">刷新</button>
+            <button class="btn btn--sm btn--primary" id="btnAddRow" disabled>+ 新增行</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap" style="border:0;border-radius:0;max-height:520px;overflow:auto">
+        <table class="table">
+          <thead id="rowsHead"></thead>
+          <tbody id="rowsBody"></tbody>
+        </table>
+      </div>
+      <div class="card__body row row--between" id="pager" hidden>
+        <span class="muted" id="pageInfo"></span>
+        <div class="row">
+          <button class="btn btn--sm btn--ghost" id="btnPrev">上一页</button>
+          <button class="btn btn--sm btn--ghost" id="btnNext">下一页</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/page-mysql-config.js"></script>
+  <script src="../assets/js/mock-stream-dock.js"></script>
+</body>
+</html>

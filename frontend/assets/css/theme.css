@@ -1,0 +1,90 @@
+/* ============================================================
+   theme.css —— Design Tokens（iOS 浅色）
+   全站统一调色板 / 间距 / 圆角 / 阴影 / 字体 / 过渡缓动
+   Flink SQL IDE 的深色变量单独在 ide.css 定义
+   ============================================================ */
+
+:root {
+  /* ---- 背景 / 表面 ---- */
+  --bg: #f5f5f7;             /* 应用主背景（iOS 浅灰） */
+  --bg-elevated: #ffffff;    /* 卡片 / 弹层 */
+  --bg-sunken: #ececed;      /* 内嵌区 / 输入底 */
+  --bg-hover: rgba(0,0,0,.04);
+  --bg-active: rgba(0,0,0,.07);
+  --sidebar-bg: #fbfbfd;
+
+  /* ---- 文字 ---- */
+  --text: #1d1d1f;           /* 主文字 */
+  --text-secondary: #6e6e73; /* 次级文字 */
+  --text-tertiary: #9a9aa0;  /* 占位 / 辅助 */
+  --text-on-accent: #ffffff;
+
+  /* ---- 品牌 / 强调 ---- */
+  --accent: #0a84ff;         /* iOS 蓝 */
+  --accent-hover: #0070e0;
+  --accent-soft: rgba(10,132,255,.12);
+
+  /* ---- 语义色 ---- */
+  --green: #34c759;
+  --green-soft: rgba(52,199,89,.14);
+  --orange: #ff9f0a;
+  --orange-soft: rgba(255,159,10,.14);
+  --red: #ff3b30;
+  --red-soft: rgba(255,59,48,.14);
+  --purple: #af52de;
+  --teal: #30b0c7;
+
+  /* ---- 分隔线 / 描边 ---- */
+  --border: #e3e3e6;
+  --border-strong: #d0d0d4;
+  --divider: rgba(0,0,0,.06);
+
+  /* ---- 圆角 ---- */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- 阴影（克制） ---- */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+  --shadow: 0 4px 16px rgba(0,0,0,.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.16);
+
+  /* ---- 间距 ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* ---- 字体 ---- */
+  --font-sans: -apple-system, "SF Pro Text", "PingFang SC", "Microsoft YaHei",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas,
+    "Roboto Mono", "Courier New", monospace;
+
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+
+  /* ---- 过渡 / 缓动（iOS 丝滑） ---- */
+  --ease-ios: cubic-bezier(.32, .72, 0, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur-fast: .14s;
+  --dur: .24s;
+  --dur-slow: .36s;
+
+  /* ---- 布局尺寸 ---- */
+  --sidebar-w: 248px;
+  --topbar-h: 52px;
+  --z-toast: 9000;
+  --z-modal: 8000;
+  --z-drawer: 7000;
+  --z-topbar: 100;
+}

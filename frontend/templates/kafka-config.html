@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kafka 配置 · 实时数仓</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="kafka-config" data-title="Kafka 配置" data-crumb="基础配置">
+  <main class="content content--narrow">
+    <div class="page-head">
+      <h1 class="page-head__title">Kafka 配置</h1>
+      <p class="page-head__sub">配置 Kafka 集群与 Topic，作为 ODS 接入层的消息总线</p>
+    </div>
+
+    <div class="card" style="margin-bottom:var(--sp-5)">
+      <div class="card__head">
+        <h3 class="card__title">集群连接</h3>
+        <div class="card__actions"><button class="btn btn--sm" id="btnTest">测试连接</button></div>
+      </div>
+      <div class="card__body">
+        <div class="grid grid--2">
+          <div class="field"><label class="field__label">Bootstrap Servers</label><input class="input mono" id="kBootstrap" value="127.0.0.1:9092"></div>
+          <div class="field"><label class="field__label">安全协议</label>
+            <select class="select" id="kProtocol">
+              <option>PLAINTEXT</option><option>SSL</option><option>SASL_PLAINTEXT</option><option>SASL_SSL</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head">
+        <h3 class="card__title">Topic 管理</h3>
+        <div class="card__actions"><button class="btn btn--primary btn--sm" id="btnAddTopic">+ 新建 Topic</button></div>
+      </div>
+      <div class="table-wrap" style="border:0;border-radius:0">
+        <table class="table">
+          <thead><tr><th>Topic</th><th>层级</th><th>分区</th><th>副本</th><th>消息量</th><th>消费延迟</th><th class="col-actions">操作</th></tr></thead>
+          <tbody id="topicBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/page-kafka-config.js"></script>
+  <script src="../assets/js/mock-stream-dock.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据血缘 · 实时数仓</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="lineage" data-title="数据血缘" data-crumb="数据治理">
+  <main class="content">
+    <div class="page-head">
+      <h1 class="page-head__title">数据血缘</h1>
+      <p class="page-head__sub">解析 Flink SQL 还原 源 → ODS → DWD → DWS → ADS → StarRocks → BI 的表级 / 作业级依赖</p>
+    </div>
+
+    <div class="lineage-toolbar">
+      <div class="lineage-legend" id="lnLegend"></div>
+      <div class="row" style="gap:var(--sp-2)">
+        <span class="lineage-banner" id="lnBanner" hidden></span>
+        <button class="btn btn--sm" id="btnLnRefresh"></button>
+      </div>
+    </div>
+
+    <div class="lineage-layout">
+      <div class="lineage-canvas" id="lnCanvas"></div>
+      <aside class="card lineage-detail" id="lnDetail"></aside>
+    </div>
+  </main>
+
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/page-lineage.js"></script>
+  <script src="../assets/js/mock-stream-dock.js"></script>
+</body>
+</html>
